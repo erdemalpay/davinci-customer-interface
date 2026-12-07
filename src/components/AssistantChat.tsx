@@ -13,7 +13,6 @@ import {
 import { Meepleo } from "./Meepleo";
 
 // Limits of the API.
-const MAX_MESSAGES = 10;
 const MAX_MESSAGE_LENGTH = 300;
 
 const CLIENT_ID_KEY = "assistantClientId";
@@ -23,11 +22,43 @@ interface ChatMessage extends AssistantMessage {
   games?: AssistantGame[];
 }
 
+const newId = () =>
+  `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+
+interface SavedChat {
+  conversationId: string;
+  messages: ChatMessage[];
+  savedAt?: number;
+}
+
+// The server forgets a chat after 3 hours, so the tab does too: a customer who opens
+// the old tab at home the next day starts a new chat.
+const CHAT_LIFETIME_MS = 3 * 60 * 60 * 1000;
+
+// The chat lives in this tab's memory: a reload (phones do it to background tabs)
+// brings it back, closing the tab forgets it. One chat per table.
+const chatKey = (location: number) => `assistantChat:${location}`;
+
+function loadChat(location: number): SavedChat {
+  try {
+    const saved = JSON.parse(
+      sessionStorage.getItem(chatKey(location)) ?? "null",
+    ) as SavedChat | null;
+    const isFresh = Date.now() - (saved?.savedAt ?? 0) < CHAT_LIFETIME_MS;
+    if (isFresh && saved?.conversationId && Array.isArray(saved.messages)) {
+      return saved;
+    }
+  } catch {
+    // A broken entry starts a new chat.
+  }
+  return { conversationId: newId(), messages: [] };
+}
+
 // Anonymous id, only used to limit how many messages one browser can send.
 function getClientId(): string {
   const saved = localStorage.getItem(CLIENT_ID_KEY);
   if (saved) return saved;
-  const id = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+  const id = newId();
   localStorage.setItem(CLIENT_ID_KEY, id);
   return id;
 }
@@ -68,12 +99,23 @@ export function AssistantChat({
   const { t, i18n } = useTranslation();
   const isAvailable = useIsAssistantAvailable();
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [saved] = useState(() => loadChat(location));
+  const { conversationId } = saved;
+  const [messages, setMessages] = useState<ChatMessage[]>(saved.messages);
   const [draft, setDraft] = useState("");
   const [isWaiting, setIsWaiting] = useState(false);
   const [isTalking, setIsTalking] = useState(false);
   const stopTalking = useCallback(() => setIsTalking(false), []);
   const lastMessageRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    // Opening the page does not reset the clock, only a new message does (as on the server).
+    if (messages === saved.messages) return;
+    sessionStorage.setItem(
+      chatKey(location),
+      JSON.stringify({ conversationId, messages, savedAt: Date.now() }),
+    );
+  }, [location, conversationId, messages, saved]);
 
   useEffect(() => {
     // The start of a long answer, not its end.
@@ -89,9 +131,6 @@ export function AssistantChat({
       ...messages,
       { role: "user", text: text.trim() },
     ];
-    // So "tell me about the first one" refers to the latest games on screen.
-    const lastGames =
-      [...messages].reverse().find((m) => m.games?.length)?.games ?? [];
     setMessages(history);
     setDraft("");
     setIsTalking(false);
@@ -102,10 +141,8 @@ export function AssistantChat({
         source: "table-qr",
         language: i18n.resolvedLanguage === "en" ? "en" : "tr",
         location,
-        messages: history
-          .slice(-MAX_MESSAGES)
-          .map(({ role, text }) => ({ role, text })),
-        shownGameIds: lastGames.map((game) => game.id),
+        conversationId,
+        message: text.trim(),
       });
       setMessages([
         ...history,

@@ -15,13 +15,14 @@ export interface AssistantGame {
   reason: string;
 }
 
+// Only the new message is sent: the server keeps the chat by conversationId.
 interface AssistantRequest {
   clientId: string;
+  conversationId: string;
   source: "table-qr";
   language: "tr" | "en";
   location: number;
-  messages: AssistantMessage[];
-  shownGameIds: number[];
+  message: string;
 }
 
 interface AssistantReply {
