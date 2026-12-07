@@ -11,6 +11,7 @@ export const Paths = {
   Authorization: "/authorization",
   Education: "/education",
   Asset: "/asset",
+  Assistant: "/assistant",
   Activity: "/activity",
   Checkout: "/checkout",
   Games: "/games",

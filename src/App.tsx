@@ -2,6 +2,7 @@ import { Coffee, MessageSquare, Swords, UtensilsCrossed } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
+import { AssistantChat } from "./components/AssistantChat";
 import { Button } from "./components/Button";
 import { FeedbackModal } from "./components/FeedbackModal";
 import { GameMasterCallModal } from "./components/GameMasterCallModal";
@@ -369,6 +370,8 @@ function App() {
             </GenericCard>
           </div>
         </div>
+
+        <AssistantChat location={Number(location)} />
       </div>
 
       {showGameMasterModal && (

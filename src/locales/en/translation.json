@@ -4,6 +4,26 @@
     "welcome": "{{locationName}} - Table {{tableName}} - Welcome!",
     "welcomeLocation": "{{locationName}} - Welcome!"
   },
+  "assistant": {
+    "title": "Ask MeepLeo",
+    "greeting": "Hi, I'm MeepLeo! How can I help you?",
+    "placeholder": "Type your question",
+    "send": "Send",
+    "waiting": "Thinking",
+    "error": "I can't answer right now. You can call a Game Master or service from the main screen.",
+    "players": "{{players}} players",
+    "minutes": "{{minutes}} min",
+    "topics": {
+      "game": "Games",
+      "food": "Menu",
+      "campaign": "Offers"
+    },
+    "suggestions": {
+      "game": "What should we play?",
+      "food": "What should we eat or drink?",
+      "campaign": "Any offers today?"
+    }
+  },
   "gamemaster": {
     "title": "Game Help",
     "description": "Request help with game rules",
