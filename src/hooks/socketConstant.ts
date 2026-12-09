@@ -32,7 +32,10 @@ export const socketEventListeners: SocketEventType[] = [
   },
   {
     event: "panelSettingsChanged",
-    invalidateKeys: [`${Paths.PanelControl}/panel-settings`],
+    invalidateKeys: [
+      `${Paths.PanelControl}/panel-settings`,
+      `${Paths.Assistant}/available`,
+    ],
   },
   {
     event: "categoryChanged",
