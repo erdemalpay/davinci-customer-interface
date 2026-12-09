@@ -22,6 +22,8 @@ export default {
         'davinci-gray-300': '#DDE3EB',
         'davinci-gray-500': '#9AA5B4',
         'davinci-gray-600': '#6B7A8D',
+        'meepleo-yellow': '#F4B942',
+        'meepleo-teal': '#34535F',
         'light-brown': '#F7D8B9',
         'dark-brown': '#614222',
         'cream-bg': '#EFE0CF',

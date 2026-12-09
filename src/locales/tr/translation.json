@@ -4,6 +4,26 @@
     "welcome": "{{locationName}} - Masa {{tableName}} - Hoş Geldiniz!",
     "welcomeLocation": "{{locationName}} - Hoş Geldiniz!"
   },
+  "assistant": {
+    "title": "MeepLeo'ya sorun",
+    "greeting": "Merhaba, ben MeepLeo! Size nasıl yardımcı olabilirim?",
+    "placeholder": "Sorunuzu yazın",
+    "send": "Gönder",
+    "waiting": "Düşünüyor",
+    "error": "Şu an cevap veremiyorum. Ana ekrandan Game Master ya da servis çağırabilirsiniz.",
+    "players": "{{players}} kişi",
+    "minutes": "{{minutes}} dk",
+    "topics": {
+      "game": "Oyun",
+      "food": "Menü",
+      "campaign": "Kampanya"
+    },
+    "suggestions": {
+      "game": "Ne oynayalım?",
+      "food": "Ne yiyip içelim?",
+      "campaign": "Bugün kampanya var mı?"
+    }
+  },
   "gamemaster": {
     "title": "Oyun Yardımı",
     "description": "Oyun kuralları için yardım isteyin",

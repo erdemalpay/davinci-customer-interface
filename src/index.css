@@ -82,3 +82,185 @@ body {
 .animate-leg-left { animation: legLeft 0.6s ease-in-out infinite; }
 .animate-leg-right { animation: legRight 0.6s ease-in-out infinite; }
 .animate-gentle-bounce { animation: gentleBounce 1.5s ease-in-out infinite; }
+
+/* Meepleo, the assistant's character */
+@keyframes meepleoBreathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.015, 0.975); }
+}
+
+@keyframes meepleoPonder {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@keyframes meepleoHop {
+  0% { transform: scale(1.12, 0.82); }
+  35% { transform: translateY(-22%) scale(0.94, 1.08); }
+  65% { transform: translateY(0) scale(1.08, 0.9); }
+  100% { transform: scale(1, 1); }
+}
+
+@keyframes meepleoBlink {
+  0%, 94%, 100% { transform: scaleY(0); }
+  97% { transform: scaleY(1); }
+}
+
+@keyframes meepleoGlance {
+  0%, 55%, 100% { transform: translate(0, 0); }
+  62%, 72% { transform: translate(-25%, -10%); }
+  79%, 90% { transform: translate(25%, -10%); }
+}
+
+@keyframes meepleoLookUp {
+  0%, 40%, 100% { transform: translate(-20%, -40%); }
+  50%, 90% { transform: translate(25%, -40%); }
+}
+
+@keyframes meepleoRead {
+  0%, 100% { transform: translate(-30%, 0); }
+  80% { transform: translate(30%, 0); }
+}
+
+/* One turn of a board game: shake and throw the die, then move the pawn by hand. */
+@keyframes meepleoPlayArm {
+  0%, 8%, 100% { transform: rotate(45deg); }
+  4%, 12% { transform: rotate(35deg); }
+  18% { transform: rotate(15deg); }
+  24% { transform: rotate(45deg); }
+  44%, 48%, 84% { transform: rotate(60deg); }
+  55% { transform: translate(4px, 0) rotate(32deg); }
+  62%, 66% { transform: translate(8px, 0) rotate(60deg); }
+  73% { transform: translate(12px, 0) rotate(32deg); }
+  80% { transform: translate(16px, 0) rotate(60deg); }
+}
+
+@keyframes meepleoRollDie {
+  0%, 8% { transform: none; }
+  4%, 12% { transform: translate(2px, -10px) rotate(-14deg); }
+  18% { transform: translate(22px, -55px) rotate(160deg); }
+  28% { transform: translate(72px, 30px) rotate(400deg); }
+  33% { transform: translate(86px, 10px) rotate(560deg); }
+  38%, 92% { transform: translate(98px, 36px) rotate(720deg); opacity: 1; }
+  95% { transform: translate(98px, 36px) rotate(720deg); opacity: 0; }
+  96% { transform: rotate(720deg); opacity: 0; }
+  100% { transform: rotate(720deg); opacity: 1; }
+}
+
+/* Turns with the arm while he holds it. */
+@keyframes meepleoMovePawn {
+  0%, 48%, 100% { transform: none; }
+  55% { transform: translate(4px, 0) rotate(-28deg); }
+  62%, 66% { transform: translate(8px, 0); }
+  73% { transform: translate(12px, 0) rotate(-28deg); }
+  80%, 92% { transform: translate(16px, 0); }
+}
+
+@keyframes meepleoWatchGame {
+  0%, 8% { transform: translate(-20%, 0); }
+  18% { transform: translate(-10%, -50%); }
+  28%, 45% { transform: translate(-30%, 15%); }
+  52%, 60% { transform: translate(30%, 10%); }
+  80%, 100% { transform: translate(0, 10%); }
+}
+
+@keyframes meepleoCheer {
+  0%, 100% { transform: scale(1.04, 0.94); }
+  50% { transform: translateY(-12%) rotate(-3deg) scale(0.98, 1.04); }
+}
+
+@keyframes meepleoScratchChin {
+  0%, 12%, 50%, 62%, 100% { transform: none; }
+  18%, 30%, 42%, 68%, 80% { transform: translate(1px, -2px) rotate(-9deg); }
+  24%, 36%, 74% { transform: translate(0, 1px) rotate(5deg); }
+}
+
+@keyframes meepleoWrite {
+  0%, 100% { transform: translate(0, 0); }
+  15% { transform: translate(4px, -3px) rotate(3deg); }
+  30% { transform: translate(6px, 1px); }
+  45% { transform: translate(11px, -3px) rotate(3deg); }
+  60% { transform: translate(13px, 1px); }
+  75% { transform: translate(18px, -3px) rotate(3deg); }
+  85% { transform: translate(19px, 0); }
+}
+
+@keyframes meepleoTurnPage {
+  0%, 35% { transform: scaleX(1); opacity: 0; }
+  40% { transform: scaleX(0.95); opacity: 1; }
+  55% { transform: translateY(-6px) scaleX(0.05); }
+  70% { transform: scaleX(-0.95); opacity: 1; }
+  75%, 100% { transform: scaleX(-1); opacity: 0; }
+}
+
+@keyframes meepleoBulb {
+  0% { transform: scale(0); }
+  60% { transform: scale(1.25) rotate(-8deg); }
+  100% { transform: scale(1); }
+}
+
+@keyframes meepleoThought {
+  0%, 36%, 100% { transform: scale(0); opacity: 0; }
+  6%, 30% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes meepleoTalk {
+  0%, 100% { transform: scale(0.8, 0.3); }
+  25% { transform: scale(1, 1); }
+  50% { transform: scale(0.7, 0.5); }
+  75% { transform: scale(1.1, 0.8); }
+}
+
+@keyframes meepleoGreeting {
+  from { opacity: 0; transform: translateX(16px) scale(0.8); }
+}
+
+@keyframes openChat {
+  from { opacity: 0; transform: scale(0.3); }
+}
+
+@keyframes dealCard {
+  from { opacity: 0; transform: translateY(40px) rotate(8deg); }
+}
+
+.meepleo { transform-origin: 50% 100%; animation: meepleoBreathe 3s ease-in-out infinite; }
+.meepleo-thinking { animation: meepleoPonder 1.8s ease-in-out infinite; }
+.meepleo-idea { animation: meepleoHop 0.6s ease-out, meepleoBreathe 3s ease-in-out 0.6s infinite; }
+.meepleo-cheer { animation: meepleoCheer 0.5s ease-in-out infinite; }
+.meepleo-poked .meepleo { animation: meepleoHop 0.6s ease-out, meepleoCheer 0.5s ease-in-out 0.6s infinite; }
+.meepleo-cards { animation: meepleoPonder 2.5s ease-in-out infinite; }
+.meepleo-die { transform-box: fill-box; transform-origin: center; }
+.meepleo-arm, .meepleo-pawn { transform-origin: 59px 149px; }
+.meepleo-die { animation: meepleoRollDie 5s ease-in-out infinite; }
+.meepleo-pawn { animation: meepleoMovePawn 5s ease-in-out infinite; }
+.meepleo-arm { transform: rotate(60deg); animation: meepleoPlayArm 5s ease-in-out infinite; }
+.meepleo-chin-hand, .meepleo-pencil-hand, .meepleo-bulb { transform-box: fill-box; }
+.meepleo-chin-hand { transform-origin: 10% 75%; animation: meepleoScratchChin 3s ease-in-out infinite; }
+.meepleo-pencil-hand { animation: meepleoWrite 1.3s linear infinite; }
+.meepleo-page { transform-origin: 141px 146px; animation: meepleoTurnPage 2.6s ease-in-out; }
+.meepleo-bulb { transform-origin: 50% 100%; animation: meepleoBulb 0.4s ease-out 0.4s backwards; }
+.meepleo-thought::before, .meepleo-thought::after { content: ""; position: absolute; border-radius: 50%; background: #fff; }
+.meepleo-thought::before { width: 12px; height: 12px; left: 0; bottom: -8px; }
+.meepleo-thought::after { width: 7px; height: 7px; left: -9px; bottom: -15px; }
+.meepleo-thought > * { position: absolute; inset: 0; width: 32px; height: 32px; margin: auto; object-fit: contain; opacity: 0; animation: meepleoThought 3.6s ease-in-out infinite; }
+.meepleo-thought > :nth-child(2) { animation-delay: 1.2s; }
+.meepleo-thought > :nth-child(3) { animation-delay: 2.4s; }
+.meepleo-pupil, .meepleo-look-down { transform-box: fill-box; transition: transform 0.2s; }
+.meepleo-pupil { animation: meepleoGlance 6s ease-in-out infinite; }
+.meepleo-following .meepleo-pupil { animation: none; transform: translate(var(--look-x), var(--look-y)); }
+.meepleo-thinking .meepleo-pupil { animation: meepleoLookUp 2.4s ease-in-out infinite; }
+.meepleo-reading .meepleo-pupil, .meepleo-cards .meepleo-pupil { animation: meepleoRead 1.1s linear infinite; }
+.meepleo-writing .meepleo-pupil { animation: meepleoRead 1.3s linear infinite; }
+.meepleo-playing .meepleo-pupil { animation: meepleoWatchGame 5s ease-in-out infinite; }
+.meepleo-look-down { transform: translate(10%, 45%); }
+.meepleo-lid { transform-box: fill-box; transform-origin: top; transform: scaleY(0); animation: meepleoBlink 4.2s linear infinite; }
+.meepleo-mouth { transform-box: fill-box; transform-origin: center; animation: meepleoTalk 0.45s ease-in-out infinite; }
+.meepleo-greeting { transform-origin: 100% 50%; animation: meepleoGreeting 0.4s ease-out 0.6s backwards; }
+.animate-open-chat { transform-origin: 100% 100%; animation: openChat 0.25s ease-out; }
+.animate-deal-card { animation: dealCard 0.35s ease-out backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .meepleo, .meepleo *, .meepleo-thought > *, .meepleo-greeting, .animate-open-chat, .animate-deal-card { animation: none !important; }
+  .meepleo-page { opacity: 0; }
+  .meepleo-thought > :first-child { opacity: 1; }
+}
