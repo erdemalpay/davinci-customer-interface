@@ -1,4 +1,5 @@
 import { post } from ".";
+import { ButtonCallTypeEnum } from "../../types";
 import { Paths, useGet } from "./factory";
 
 export interface AssistantMessage {
@@ -15,6 +16,12 @@ export interface AssistantGame {
   reason: string;
 }
 
+// A call button under the reply; a game master call can name the game to explain.
+export interface AssistantButton {
+  type: ButtonCallTypeEnum.GAMEMASTERCALL | ButtonCallTypeEnum.ORDERCALL;
+  game?: number;
+}
+
 // Only the new message is sent: the server keeps the chat by conversationId.
 interface AssistantRequest {
   clientId: string;
@@ -28,6 +35,7 @@ interface AssistantRequest {
 interface AssistantReply {
   text: string;
   games: AssistantGame[];
+  button?: AssistantButton;
 }
 
 // The assistant can be turned off from the panel; the chat is hidden then.
