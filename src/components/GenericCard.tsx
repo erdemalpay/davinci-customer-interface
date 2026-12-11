@@ -10,7 +10,6 @@ interface GenericCardProps {
   children?: ReactNode;
   mobileTitle?: string;
   onMobileClick?: () => void;
-  flipMobileIcon?: boolean;
   mobileLoadingTitle?: string;
   isLoading?: boolean;
   showWalkingIcon?: boolean;
@@ -26,7 +25,6 @@ export function GenericCard({
   children,
   mobileTitle,
   onMobileClick,
-  flipMobileIcon = false,
   mobileLoadingTitle,
   isLoading = false,
   showWalkingIcon = false,
@@ -39,7 +37,7 @@ export function GenericCard({
   return (
     <div
       className={`
-        relative rounded-xl p-6 md:p-8 flex flex-col h-full min-h-[180px] md:min-h-0 overflow-hidden
+        relative rounded-xl p-3 md:p-8 flex flex-col h-full min-h-[120px] md:min-h-0 overflow-hidden
         md:cursor-default md:backdrop-blur-sm
         bg-[#1F2937] md:bg-white/70
         border border-white/10 md:border-white/60
@@ -54,18 +52,11 @@ export function GenericCard({
         }
       } : undefined}
     >
-      {/* Decorative background icon - only visible on mobile */}
-      {Icon && (
-        <div className={`absolute -left-10 top-1/2 transform -translate-y-1/2 -rotate-12 opacity-10 pointer-events-none md:hidden ${flipMobileIcon ? 'scale-x-[-1]' : ''}`}>
-          <Icon className="h-40 w-40 text-white" />
-        </div>
-      )}
-
-      <div className="text-center flex flex-col flex-1 relative z-10 justify-center pl-4 md:pl-0">
-        {/* Icon - only visible on desktop */}
+      <div className="text-center flex flex-col flex-1 relative z-10 justify-center">
+        {/* Icon: in a soft circle on mobile, plain on desktop */}
         {Icon && (
-          <div className="hidden md:flex mx-auto mb-4 md:mb-6 items-center justify-center">
-            <Icon className="w-6 h-6 md:w-10 md:h-10 text-davinci-black-deep" />
+          <div className="flex mx-auto mb-2 md:mb-6 items-center justify-center w-11 h-11 rounded-full bg-white/10 md:w-auto md:h-auto md:rounded-none md:bg-transparent">
+            <Icon className="w-6 h-6 md:w-10 md:h-10 text-white md:text-davinci-black-deep" />
           </div>
         )}
 
@@ -78,7 +69,7 @@ export function GenericCard({
 
         {/* Mobile title with walking icon */}
         {(title || mobileTitle) && (
-          <h3 className="block md:hidden text-xl font-body font-bold text-white flex items-center justify-center gap-2 mb-3">
+          <h3 className="block md:hidden text-lg leading-tight font-body font-bold text-white flex items-center justify-center gap-2 mb-1">
             {isLoading && showWalkingIcon && (
               <WalkingIcon className="w-6 h-6" />
             )}
@@ -87,7 +78,7 @@ export function GenericCard({
         )}
 
         {description && (
-          <p className="text-sm text-white/70 md:text-davinci-gray-600 font-body mb-4 min-h-[2.5rem] md:min-h-[3rem] flex items-center justify-center px-1">
+          <p className="text-sm text-white/70 md:text-davinci-gray-600 font-body mb-1 md:mb-4 md:min-h-[3rem] flex items-center justify-center px-1">
             {description}
           </p>
         )}
