@@ -195,7 +195,7 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col relative overflow-hidden" style={{ backgroundColor: "#F7F3ED" }}>
+    <div className="min-h-dvh flex flex-col relative overflow-hidden" style={{ backgroundColor: "#F7F3ED" }}>
       {/* Checkered background pattern */}
       <div
         aria-hidden="true"
@@ -243,9 +243,9 @@ function App() {
       </header>
 
       {/* Main content */}
-      <div className="relative z-10 flex flex-col items-center flex-1 p-3 md:p-6 md:justify-center">
-        <div className="text-center mb-4 md:mb-12 mt-4 md:mt-0">
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-body font-bold text-davinci-black mb-2 md:mb-4">
+      <div className="relative z-10 flex flex-col items-center justify-center flex-1 p-3 md:p-6">
+        <div className="text-center mb-3 md:mb-12">
+          <h1 className="text-2xl md:text-4xl lg:text-5xl font-body font-bold text-davinci-black mb-1 md:mb-4">
             {t("header.title")}
           </h1>
           <p className="text-base md:text-xl font-body text-davinci-black/70">
@@ -257,7 +257,7 @@ function App() {
           key={`${
             queue?.[ButtonCallTypeEnum.GAMEMASTERCALL]?.waitingCount ?? ""
           }-${queue?.[ButtonCallTypeEnum.ORDERCALL]?.waitingCount ?? ""}`}
-          className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6 max-w-5xl w-full"
+          className="grid grid-cols-2 grid-rows-2 flex-1 max-h-[30rem] md:grid-cols-4 md:grid-rows-none md:flex-none md:max-h-none gap-3 md:gap-6 max-w-5xl w-full"
         >
           <GenericCard
             icon={Swords}
@@ -362,7 +362,6 @@ function App() {
               description={t("feedback.description")}
               mobileTitle={t("feedback.button")}
               onMobileClick={() => setShowFeedbackForm(true)}
-              flipMobileIcon={true}
             >
               <Button onClick={() => setShowFeedbackForm(true)} variant="primary">
                 {t("feedback.button")}
