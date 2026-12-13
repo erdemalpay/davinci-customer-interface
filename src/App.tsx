@@ -1,5 +1,5 @@
 import { Coffee, MessageSquare, Swords, UtensilsCrossed } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 import { AssistantChat } from "./components/AssistantChat";
@@ -12,6 +12,8 @@ import { useWebSocket } from "./hooks/useWebSocket";
 import { ButtonCallTypeEnum, GmCallReasonEnum, LocationEnum } from "./types";
 import {
   changeGmCallRequest,
+  recordTableNotice,
+  TableNoticeAction,
   QueuePayload,
   useButtonCallMutations,
   useGetQueue,
@@ -43,6 +45,31 @@ function App() {
     decodedData?.location ?? 0,
     decodedData?.tableName ?? ""
   );
+
+  // Tell the API once per call that the table's screen showed the "nobody
+  // can explain this game" message, so staff can see the table got it.
+  const reportedNoticeCallIds = useRef(new Set<number>());
+  const shownNoticeCallId =
+    queue?.[ButtonCallTypeEnum.GAMEMASTERCALL]?.explainerUnavailable &&
+    !showGameMasterModal
+      ? queue[ButtonCallTypeEnum.GAMEMASTERCALL].callId
+      : undefined;
+  useEffect(() => {
+    if (
+      !decodedData ||
+      shownNoticeCallId === undefined ||
+      shownNoticeCallId === dismissedDeclinedCallId ||
+      reportedNoticeCallIds.current.has(shownNoticeCallId)
+    ) {
+      return;
+    }
+    reportedNoticeCallIds.current.add(shownNoticeCallId);
+    recordTableNotice(shownNoticeCallId, {
+      location: Number(decodedData.location),
+      tableName: decodedData.tableName,
+      action: TableNoticeAction.SHOWN,
+    }).catch((error) => console.error("Error recording notice:", error));
+  }, [decodedData, shownNoticeCallId, dismissedDeclinedCallId]);
 
   if (!encodedTable || !decodedData) {
     return (
@@ -182,6 +209,13 @@ function App() {
     gameMasterQueue.callId !== dismissedDeclinedCallId
       ? gameMasterQueue.callId
       : undefined;
+
+  const reportNotice = (callId: number, action: TableNoticeAction) =>
+    recordTableNotice(callId, {
+      location: Number(location),
+      tableName,
+      action,
+    }).catch((error) => console.error("Error recording notice:", error));
 
   const changeGameMasterRequest = (reason: GmCallReasonEnum, game?: number) => {
     if (declinedCallId === undefined) return;
@@ -389,10 +423,14 @@ function App() {
           tableName={tableName}
           explainerDeclined
           declinedReason={gameMasterQueue?.gmCallReason}
-          onClose={() => setDismissedDeclinedCallId(declinedCallId)}
+          onClose={() => {
+            setDismissedDeclinedCallId(declinedCallId);
+            reportNotice(declinedCallId, TableNoticeAction.CLOSED);
+          }}
           onSubmit={changeGameMasterRequest}
           onCancelCall={() => {
             setDismissedDeclinedCallId(declinedCallId);
+            reportNotice(declinedCallId, TableNoticeAction.CANCELLED);
             handleCancelRequest("gamemaster");
           }}
         />
