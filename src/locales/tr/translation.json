@@ -29,7 +29,7 @@
     },
     "declined": {
       "title": "Bu oyunu şu an anlatamıyoruz",
-      "message": "Bu oyunu bilen arkadaşımız şu an gelemiyor. Başka bir oyun seçmek ister misiniz?",
+      "message": "Şu an kafede bu oyunu anlatabilecek kimse yok. Başka bir oyun seçmek ya da oyun önerisi almak ister misiniz?",
       "cancelCall": "Çağrıyı iptal et"
     },
     "question": {
@@ -41,7 +41,7 @@
       "nobody": "Şu an bu oyuna yardımcı olabilecek biri yok",
       "busy": "Şu anda bu oyunu bilen arkadaşlarımız meşgul. Dilerseniz sıraya girebilirsiniz, müsait olur olmaz size gelecekler.",
       "unavailable": "Maalesef şu an kafede bu oyunu bilen kimse yok.",
-      "declined": "Bu oyunu bilen arkadaşlarımız şu an gelemiyor. Dilerseniz beklemeye devam edebilir ya da çağrıyı iptal edebilirsiniz.",
+      "declined": "Şu an kafede bu oyunu bilen kimse yok. Dilerseniz beklemeye devam edebilir ya da çağrıyı iptal edebilirsiniz.",
       "keepWaiting": "Beklemeye devam et"
     }
   },

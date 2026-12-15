@@ -64,6 +64,23 @@ export function changeGmCallRequest(
   });
 }
 
+// What the table did with the "nobody can explain this game" message.
+export enum TableNoticeAction {
+  SHOWN = "SHOWN",
+  CLOSED = "CLOSED",
+  CANCELLED = "CANCELLED",
+}
+
+export function recordTableNotice(
+  callId: number,
+  payload: { location: number; tableName: string; action: TableNoticeAction }
+) {
+  return post<typeof payload, ButtonCall>({
+    path: `${baseUrl}/${callId}/table-notice`,
+    payload,
+  });
+}
+
 export function useButtonCallMutations() {
   const { createItem: createButtonCall } = useMutationApi<ButtonCallInput>({
     baseQuery: baseUrl,
