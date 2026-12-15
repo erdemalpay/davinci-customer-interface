@@ -49,7 +49,7 @@
     },
     "declined": {
       "title": "We can't explain this game right now",
-      "message": "The friend who knows this game can't make it at the moment. Would you like to pick another game?",
+      "message": "Nobody in the cafe can explain this game right now. Would you like to pick another game or get a recommendation?",
       "cancelCall": "Cancel the call"
     },
     "question": {
@@ -61,7 +61,7 @@
       "nobody": "Nobody can help with this game right now",
       "busy": "Everyone who knows this game is busy right now. You can wait in line; they'll come to you as soon as they're free.",
       "unavailable": "Unfortunately nobody in the cafe knows this game right now.",
-      "declined": "Our staff who know this game can't come right now. You can keep waiting or cancel the call.",
+      "declined": "Nobody in the cafe knows this game right now. You can keep waiting or cancel the call.",
       "keepWaiting": "Keep waiting"
     }
   },
