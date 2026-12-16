@@ -151,9 +151,11 @@ const POSES: Record<string, Pose> = {
 // What he does, in order, and for how long. He starts over at the end.
 const ACTS: Record<MeepleoMood, [pose: string, ms: number][]> = {
   launcher: [
-    ["book", 5000],
     ["cheer", 2000],
     ["thinking", 3000],
+    ["cards", 5000],
+    ["playing", 10000],
+    ["idea", 4000],
   ],
   hello: [
     ["book", 4000],
