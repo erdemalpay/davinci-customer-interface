@@ -4,12 +4,15 @@ import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import dieUrl from "../assets/images/meepleo/die.webp";
 import pawnUrl from "../assets/images/meepleo/pawn.webp";
+import { ButtonCallTypeEnum } from "../types";
 import {
   askAssistant,
+  AssistantButton,
   AssistantGame,
   AssistantMessage,
   useIsAssistantAvailable,
 } from "../utils/api/assistant";
+import { Button } from "./Button";
 import { Meepleo } from "./Meepleo";
 
 // Limits of the API.
@@ -20,6 +23,7 @@ const SUGGESTIONS = ["game", "food", "campaign"];
 
 interface ChatMessage extends AssistantMessage {
   games?: AssistantGame[];
+  button?: AssistantButton;
 }
 
 const newId = () =>
@@ -90,11 +94,56 @@ function TypedText({
   );
 }
 
+type QueueMessages = Partial<Record<"gamemaster" | "service", string>>;
+
+// The page's game master or service button, inside the chat.
+function CallButton({
+  button,
+  activeRequest,
+  queueMessages,
+  onCall,
+}: {
+  button: AssistantButton;
+  activeRequest: string | null;
+  queueMessages: QueueMessages;
+  onCall: (button: AssistantButton) => void;
+}): JSX.Element {
+  const { t } = useTranslation();
+  const key =
+    button.type === ButtonCallTypeEnum.ORDERCALL ? "service" : "gamemaster";
+  const isCalling = activeRequest === key;
+  // As on the page: while the table waits, where it is instead of the button.
+  if (queueMessages[key]) {
+    return (
+      <p className="self-start px-4 py-2 rounded-full bg-white/15 text-white text-sm font-semibold">
+        {queueMessages[key]}
+      </p>
+    );
+  }
+  return (
+    <Button
+      onClick={() => onCall(button)}
+      disabled={isCalling}
+      className="self-start !w-auto"
+    >
+      {isCalling ? t(`${key}.calling`) : t(`${key}.button`)}
+    </Button>
+  );
+}
+
 // One place to ask about games, the menu and campaigns.
 export function AssistantChat({
   location,
+  onCall,
+  activeRequest,
+  queueMessages,
 }: {
   location: number;
+  // The same call as the buttons on the page, so the customer need not leave the chat to find them.
+  onCall: (button: AssistantButton) => void;
+  // The call just made, as on the page's buttons.
+  activeRequest: string | null;
+  queueMessages: QueueMessages;
 }): JSX.Element | null {
   const { t, i18n } = useTranslation();
   const isAvailable = useIsAssistantAvailable();
@@ -146,7 +195,12 @@ export function AssistantChat({
       });
       setMessages([
         ...history,
-        { role: "assistant", text: reply.text, games: reply.games },
+        {
+          role: "assistant",
+          text: reply.text,
+          games: reply.games,
+          button: reply.button,
+        },
       ]);
     } catch {
       setMessages([
@@ -281,6 +335,14 @@ export function AssistantChat({
                   </div>
                 ))}
               </div>
+            )}
+            {message.button && (
+              <CallButton
+                button={message.button}
+                activeRequest={activeRequest}
+                queueMessages={queueMessages}
+                onCall={onCall}
+              />
             )}
           </div>
         ))}

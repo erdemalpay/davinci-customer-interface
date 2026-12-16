@@ -18,6 +18,7 @@ import {
   useButtonCallMutations,
   useGetQueue,
 } from "./utils/api/buttonCall";
+import { AssistantButton } from "./utils/api/assistant";
 import { useFeedbackMutations } from "./utils/api/feedback";
 import { getOrdinal } from "./utils/ordinal";
 import { decodeTableUrl } from "./utils/qrEncoding";
@@ -35,6 +36,8 @@ function App() {
   const [activeRequest, setActiveRequest] = useState<string | null>(null);
   const [showFeedbackForm, setShowFeedbackForm] = useState(false);
   const [showGameMasterModal, setShowGameMasterModal] = useState(false);
+  // The game MeepLeo's button asks a game master to explain.
+  const [assistantGame, setAssistantGame] = useState<number>();
   // Call whose "nobody can explain this game" offer the table closed.
   const [dismissedDeclinedCallId, setDismissedDeclinedCallId] =
     useState<number>();
@@ -116,6 +119,7 @@ function App() {
   // The table first picks why it needs a game master; the reason (and the
   // game for an explanation) decides who gets assigned.
   const handleGameMasterCall = () => {
+    setAssistantGame(undefined);
     setShowGameMasterModal(true);
   };
 
@@ -150,6 +154,16 @@ function App() {
       }),
     });
     setTimeout(() => setActiveRequest(null), 3000);
+  };
+
+  // MeepLeo's buttons make the same calls as the cards on the page.
+  const handleAssistantCall = ({ type, game }: AssistantButton) => {
+    if (type === ButtonCallTypeEnum.ORDERCALL) {
+      handleServiceCall();
+      return;
+    }
+    setAssistantGame(game);
+    setShowGameMasterModal(true);
   };
 
   const handleCancelRequest = (type: "gamemaster" | "service") => {
@@ -200,8 +214,43 @@ function App() {
       ? t("queue.assigned", { name: entry.assignedToName })
       : t("queue.soon");
 
+  // Shown instead of the call button while the table waits (on the page and in MeepLeo's chat).
+  const queueMessage = (entry?: QueuePayload) => {
+    if (entry?.isQueued && (entry.assignedToName || entry.position === 1)) {
+      return { text: queueStatusText(entry), isNext: true };
+    }
+    if (entry?.waitingCount && entry.waitingCount > 0) {
+      const place =
+        i18n.language === "en"
+          ? getOrdinal(entry.waitingCount + 1)
+          : `${entry.waitingCount + 1}.`;
+      return {
+        text: t("queue.waitingCount").replace("{{count}}", place),
+        isNext: false,
+      };
+    }
+    return undefined;
+  };
+
+  const renderQueueMessage = ({
+    text,
+    isNext,
+  }: NonNullable<ReturnType<typeof queueMessage>>) => (
+    <div
+      className={`mb-2 text-base font-body font-semibold animate-gentle-bounce ${
+        isNext
+          ? "text-white md:text-davinci-red"
+          : "text-white/80 md:text-davinci-black-deep"
+      }`}
+    >
+      {text}
+    </div>
+  );
+
   const gameMasterQueue = queue?.[ButtonCallTypeEnum.GAMEMASTERCALL];
   const serviceQueue = queue?.[ButtonCallTypeEnum.ORDERCALL];
+  const gameMasterQueueMessage = queueMessage(gameMasterQueue);
+  const serviceQueueMessage = queueMessage(serviceQueue);
 
   // Everyone who knows the requested game declined: offer another game.
   const declinedCallId =
@@ -306,20 +355,8 @@ function App() {
             onCancelClick={() => handleCancelRequest("gamemaster")}
             cancelButtonText={t("cancel")}
           >
-            {gameMasterQueue?.isQueued &&
-            (gameMasterQueue.assignedToName || gameMasterQueue.position === 1) ? (
-              <div className="mb-2 text-base font-body font-semibold text-white md:text-davinci-red animate-gentle-bounce">
-                {queueStatusText(gameMasterQueue)}
-              </div>
-            ) : gameMasterQueue?.waitingCount && gameMasterQueue.waitingCount > 0 ? (
-              <div className="mb-2 text-base font-body font-semibold text-white/80 md:text-davinci-black-deep animate-gentle-bounce">
-                {t("queue.waitingCount").replace(
-                  "{{count}}",
-                  i18n.language === "en"
-                    ? getOrdinal(gameMasterQueue.waitingCount + 1)
-                    : `${gameMasterQueue.waitingCount + 1}.`
-                )}
-              </div>
+            {gameMasterQueueMessage ? (
+              renderQueueMessage(gameMasterQueueMessage)
             ) : (
               <Button
                 onClick={handleGameMasterCall}
@@ -347,20 +384,8 @@ function App() {
             onCancelClick={() => handleCancelRequest("service")}
             cancelButtonText={t("cancel")}
           >
-            {serviceQueue?.isQueued &&
-            (serviceQueue.assignedToName || serviceQueue.position === 1) ? (
-              <div className="mb-2 text-base font-body font-semibold text-white md:text-davinci-red animate-gentle-bounce">
-                {queueStatusText(serviceQueue)}
-              </div>
-            ) : serviceQueue?.waitingCount && serviceQueue.waitingCount > 0 ? (
-              <div className="mb-2 text-base font-body font-semibold text-white/80 md:text-davinci-black-deep animate-gentle-bounce">
-                {t("queue.waitingCount").replace(
-                  "{{count}}",
-                  i18n.language === "en"
-                    ? getOrdinal(serviceQueue.waitingCount + 1)
-                    : `${serviceQueue.waitingCount + 1}.`
-                )}
-              </div>
+            {serviceQueueMessage ? (
+              renderQueueMessage(serviceQueueMessage)
             ) : (
               <Button
                 onClick={handleServiceCall}
@@ -404,7 +429,15 @@ function App() {
           </div>
         </div>
 
-        <AssistantChat location={Number(location)} />
+        <AssistantChat
+          location={Number(location)}
+          onCall={handleAssistantCall}
+          activeRequest={activeRequest}
+          queueMessages={{
+            gamemaster: gameMasterQueueMessage?.text,
+            service: serviceQueueMessage?.text,
+          }}
+        />
       </div>
 
       {showGameMasterModal && (
@@ -413,6 +446,7 @@ function App() {
           tableName={tableName}
           onClose={() => setShowGameMasterModal(false)}
           onSubmit={submitGameMasterCall}
+          assistantGame={assistantGame}
         />
       )}
 

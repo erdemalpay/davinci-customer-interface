@@ -23,6 +23,8 @@ interface GameMasterCallModalProps {
   // What the declined call was for (a question has no other game to pick).
   declinedReason?: GmCallReasonEnum;
   onCancelCall?: () => void;
+  // The game MeepLeo talked about: an explanation is for it, no game to pick.
+  assistantGame?: number;
 }
 
 type Step = "reason" | "game" | "unmet" | "declined" | "questionGame";
@@ -36,6 +38,7 @@ export function GameMasterCallModal({
   explainerDeclined = false,
   declinedReason,
   onCancelCall,
+  assistantGame,
 }: GameMasterCallModalProps): JSX.Element {
   const { t } = useTranslation();
   const firstStep: Step = explainerDeclined ? "declined" : "reason";
@@ -122,6 +125,10 @@ export function GameMasterCallModal({
   const handleReason = (reason: GmCallReasonEnum) => {
     if (reason === GmCallReasonEnum.EXPLANATION) {
       setIsQuestion(false);
+      if (assistantGame !== undefined) {
+        handleGameSelect(assistantGame);
+        return;
+      }
       setStep("game");
       return;
     }
@@ -143,7 +150,7 @@ export function GameMasterCallModal({
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-[60]">
       <div
         role="dialog"
         aria-modal="true"
